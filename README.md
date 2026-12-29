@@ -4,6 +4,8 @@ HydrOUC 是校内教学、训练和比赛使用的在线评测平台。本仓库
 
 截至 2026-12-29，一体化 HydrOUC 已在 `vm-5029` 正式上线并完成整机重启验收。对外唯一入口仍为 `http://10.140.32.159:49080/`；官网与事务大厅作为 Hydro 原生扩展运行，旧官网容器和旧 OJ 单元已停用，旧 `/oj/` 地址跳转到新 `/p`。MongoDB 8.0.40、Node.js 24.21.0、Hydro 5.1.5、go-judge 1.14.2 与 HydroJudge 4.1.0 均已实际联动，C++17、Python 3、Java 21 提交均返回 Accepted。旧数据已冻结并迁移，旧整机快照保留；完整上线、迁移与回退记录见 [正式切换记录](docs/reports/2026-12-29-production-integrated-switch.md)。本地依据见 [本地验证](docs/local-validation.md)，依赖安全边界见 [候选安全复核](docs/security-review.md)。
 
+2026-12-29 的实机沙箱评估见 [隔离与可靠性评估](docs/reports/2026-12-29-sandbox-security-reliability-assessment.md)。该次结论为“核心隔离通过、正式验收暂不签收”，尚未完成的故障注入和加固项以报告为准。
+
 ## 交付边界
 
 - 最终交付是一个包含官网内容和 OJ 功能的一体化 HydrOUC，由它直接替换现有官网和旧 OJ；新旧版本不作为两套站点长期并行运行。
