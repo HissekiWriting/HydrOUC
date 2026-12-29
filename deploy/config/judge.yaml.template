@@ -1,0 +1,20 @@
+cache_dir: /var/lib/hydrouc/judge/cache
+tmp_dir: /var/lib/hydrouc/judge/tmp
+stdio_size: 32m
+memoryMax: 512m
+strict_memory: false
+sandbox_host: http://127.0.0.1:5050
+testcases_max: 100
+total_time_limit: 60
+processLimit: 32
+parallelism: 2
+singleTaskParallelism: 2
+rerun: 0
+rate: 1
+detail: full
+hosts:
+  hydrouc:
+    type: hydro
+    server_url: http://127.0.0.1:8888/
+    uname: __HYDROJUDGE_ACCOUNT__
+    password: __HYDROJUDGE_PASSWORD__

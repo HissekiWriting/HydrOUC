@@ -1,0 +1,37 @@
+[Unit]
+Description=HydrOUC go-judge isolated execution service
+Documentation=https://docs.goj.ac/
+After=network.target
+Before=hydrouc-judge.service
+
+[Service]
+Type=simple
+# go-judge v1.14.2 creates mount and cgroup namespaces for untrusted programs.
+# Its upstream service currently requires these root capabilities. Systemd
+# hides all application, database and HydroJudge credential paths below.
+User=root
+Group=root
+WorkingDirectory=/var/lib/hydrouc/sandbox
+ExecStart=/opt/hydrouc/releases/current/sandbox/go-judge -http-addr=127.0.0.1:5050 -no-fallback -mount-conf=/opt/hydrouc/releases/current/sandbox/mount.yaml -dir=/var/lib/hydrouc/sandbox/files -file-timeout=30m -output-limit=67108864 -copy-out-limit=67108864 -src-prefix=/bin,/usr,/lib,/lib64
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=false
+PrivateTmp=false
+PrivateDevices=false
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=false
+ProtectKernelModules=true
+ProtectControlGroups=false
+InaccessiblePaths=/etc/hydrouc /var/lib/hydrouc/app /var/lib/hydrouc/judge /var/lib/hydrouc/db /var/log/hydrouc
+ReadWritePaths=/var/lib/hydrouc/sandbox
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LimitNOFILE=32768
+
+[Install]
+WantedBy=multi-user.target

@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/validate-repository.mjs",
-    "test:runtime": "npm --prefix runtime test"
+    "test": "node scripts/validate-repository.mjs && node --test tests/*.test.cjs",
+    "test:runtime": "npm --prefix runtime test",
+    "build:release": "node scripts/build-release.mjs"
   },
   "engines": {
     "node": ">=22"

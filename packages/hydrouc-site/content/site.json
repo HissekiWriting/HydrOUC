@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": 1798520400000,
+  "source": "旧官网公开接口 /api/portal/site，不含用户、报名、联系方式和兑换码",
+  "articles": [
+    {
+      "id": "fa9068a4c75c0d9e181ad67eda8755c9937dad76",
+      "title": "第三届CACC算法能力大赛集训队获奖情况",
+      "section": "新闻动态",
+      "tag": "",
+      "body": "获奖情况如图，其中二等奖及以上入围国赛",
+      "photo": "/hydrouc/cacc-award.png",
+      "file": "",
+      "published": true,
+      "createdAt": 1798456392922,
+      "updatedAt": 1798456392922,
+      "legacyPhoto": "c85309c24f9d17c0f3bcbed0a2a69d33c1fda216"
+    },
+    {
+      "id": "dc0860f2b0c51ef9a1acf6a7912f1f9aaf2f5567",
+      "title": "集训队课程",
+      "section": "学习资源",
+      "tag": "",
+      "body": "### 第一周（c++基础）：\n\n第一讲：\n\nhttps://meeting.tencent.com/crm/NoVoXmve3a\n\nhttps://meeting.tencent.com/crm/KmAo48Db7e\n\n第二讲：\n\nhttps://meeting.tencent.com/cw/NgpMajge73\n\n（由于重点在于后面的算法内容，编程语言部分是速通的，如果有同学觉得这一部分讲的太快太杂，可以看[这里](https://www.bilibili.com/video/BV1SmuizbEZH)的**前11讲**，视频的配套练习：https://www.nowcoder.com/exam/oj/ta?tpId=383\n）\n\n### 第二周（字符（串）处理、模拟、枚举、排序）：\n\n第一讲：\n\nhttps://meeting.tencent.com/crm/2y35Z0VOb0\n\n第二讲：\n\nhttps://meeting.tencent.com/crm/2VWaxaqR04\n\n### 第三周（二分、前缀和与差分、复杂度分析、贪心）：\n\n第一讲：\n\nhttps://meeting.tencent.com/crm/KD64Bbw72e\n\n第二讲：\n\nhttps://meeting.tencent.com/crm/29rekbyw9e\n\n### 第四周（基础算法-递推与递归，搜索(dfs)）：\n\nhttps://meeting.tencent.com/crm/NxpYRqVZ91\n\n### 第五周（动态数组(vector)、栈、链表）：\n\nhttps://meeting.tencent.com/crm/KErjPLZL05\n\n### 第六周（队列，搜素(bfs)、st表、堆）\n\nhttps://meeting.tencent.com/crm/NA5Gz6PW2f\n\n### 第七周（动态规划基础）\n\nhttps://meeting.tencent.com/crm/lJBVrYb031\n\nhttps://meeting.tencent.com/crm/N801v6Gz9f\n\n### 第八周（数学基础）\n\nhttps://meeting.tencent.com/crm/KE8gD3XY16\n\nhttps://meeting.tencent.com/crm/lvr0XMOB09\n\n### 第九周（图论基础和拓扑排序）\n\nhttps://meeting.tencent.com/crm/2krogennd7\n\n### 第十周（最短路和最小生成树）\n\nhttps://meeting.tencent.com/crm/2MEkeo9Mc7",
+      "photo": "",
+      "file": "",
+      "published": true,
+      "createdAt": 1798101252104,
+      "updatedAt": 1798101252104
+    }
+  ],
+  "awards": [
+    {
+      "id": "e95ec468a882613ce4d5dd0e530076a480016046",
+      "year": "2027",
+      "contest": "第三届CACC",
+      "award": "二等奖",
+      "team": "",
+      "people": [],
+      "public": true
+    },
+    {
+      "id": "1764daa16bf0b47a34c7d879ca9c22f9f48f54a9",
+      "year": "2027",
+      "contest": "第三届CACC区域赛",
+      "award": "一等奖",
+      "team": "",
+      "people": [],
+      "public": true
+    }
+  ],
+  "members": [],
+  "sections": {
+    "about": [
+      ["关于我们", "中国海洋大学程序设计集训队汇聚了热爱算法与编程的同学。我们通过个人练习、组队竞赛和赛后复盘，一起提高解决问题的能力。"],
+      ["训练体系", "从基础语法和数据结构开始，通过专题训练、限时模拟赛与团队协作逐步进阶。"],
+      ["集训环境", "校内 OJ 提供题库、模拟赛、补题和虚拟参赛。通过事务大厅报名参加集训。"],
+      ["发展历程与指导教师", "相关资料由集训队整理后发布。"]
+    ],
+    "join": [
+      ["如何加入", "关注新闻动态中的招新通知，根据当期要求在事务大厅提交报名。"],
+      ["已经有 OJ 账号了？", "直接使用原账号登录，在个人中心填写资料并申请学生认证。注册新账号时，如未开放自由注册，请向活动负责人获取邀请码。"],
+      ["如何联系集训队", "具体时间、地点和联系方式以当期招新通知为准。"]
+    ],
+    "learn": [
+      ["从第一道题开始", "在训练平台选择基础题，阅读输入输出要求，手算样例后再编码。通过评测后，尝试用另一种方法分析时间复杂度。"],
+      ["专题训练路线", "基础枚举与模拟 → 排序、二分与前缀和 → 搜索与图论 → 动态规划 → 数据结构与综合训练。"]
+    ],
+    "events": [
+      ["校园程序设计竞赛", "在事务大厅报名，按通知完成组队。正式参赛和赛后虚拟参赛均从 OJ 训练平台进入。"]
+    ]
+  }
+}

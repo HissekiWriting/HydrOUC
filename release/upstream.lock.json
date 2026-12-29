@@ -20,6 +20,17 @@
         "sha256": "fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6"
       },
       "status": "version-pending-release-build-verification"
+    },
+    {
+      "name": "mongodb",
+      "version": "8.0.40",
+      "target": "Ubuntu 24.04 noble amd64",
+      "artifact": {
+        "url": "https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/8.0/multiverse/binary-amd64/mongodb-org-server_8.0.40_amd64.deb",
+        "size": 43462740,
+        "sha256": "8a4520b77d85150f7cd9ef6142ff953a33720300c6104735760994813a16a057"
+      },
+      "status": "version-pinned-needs-ubuntu-install-verification"
     }
   ],
   "components": [
@@ -57,15 +68,18 @@
       "repository": "https://github.com/criyle/go-judge.git",
       "tag": "v1.14.2",
       "commit": "cf54781172e1cade3982ff654784c5de259cfadd",
-      "license": "MIT"
+      "license": "MIT",
+      "artifact": {
+        "url": "https://github.com/criyle/go-judge/releases/download/v1.14.2/go-judge_1.14.2_linux_amd64.tar.gz",
+        "size": 12927563,
+        "sha256": "8c34fe6d12574914aa0b0c32ae3e7a5c88748b8457cb3a3f6d654052ee710782"
+      }
     }
   ],
   "notYetLocked": [
-    "mongodb",
     "operating-system-packages",
     "compilers-and-language-runtimes",
-    "reverse-proxy",
-    "container-or-native-service-layout"
+    "reverse-proxy"
   ],
   "releaseGates": [
     {

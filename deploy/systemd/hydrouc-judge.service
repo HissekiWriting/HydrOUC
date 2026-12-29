@@ -1,0 +1,36 @@
+[Unit]
+Description=HydrOUC HydroJudge client
+After=network.target hydrouc-app.service hydrouc-sandbox.service
+Requires=hydrouc-app.service hydrouc-sandbox.service
+
+[Service]
+Type=simple
+User=hydrouc-judge
+Group=hydrouc-judge
+WorkingDirectory=/var/lib/hydrouc/judge
+Environment=HOME=/var/lib/hydrouc/judge
+Environment=CONFIG_FILE=/etc/hydrouc/judge.yaml
+Environment=NODE_ENV=production
+Environment=TEMP_DIR=/var/lib/hydrouc/judge/tmp
+Environment=CACHE_DIR=/var/lib/hydrouc/judge/cache
+ExecStart=/opt/hydrouc/releases/current/runtime-node/bin/node /opt/hydrouc/releases/current/app/runtime/node_modules/@hydrooj/hydrojudge/bin/hydrojudge.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+ReadWritePaths=/var/lib/hydrouc/judge
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

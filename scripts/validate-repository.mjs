@@ -8,9 +8,28 @@ const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
 const json = (relative) => JSON.parse(read(relative));
 
 const lock = json('release/upstream.lock.json');
+const systemLock = json('release/system-packages.lock.json');
 assert.equal(lock.schemaVersion, 1, '锁文件 schemaVersion 必须为 1');
 assert.equal(lock.state, 'candidate-overrides-needs-linux-validation', '未完成 Linux 联调前不得把锁标为可发布');
 assert.equal(lock.target.architecture, 'x86_64');
+assert.equal(systemLock.schemaVersion, 1, '系统软件包锁 schemaVersion 必须为 1');
+assert.equal(systemLock.distribution, 'Ubuntu 24.04 noble amd64');
+assert.ok(Array.isArray(systemLock.packages) && systemLock.packages.length >= 40, 'C/C++/Java 离线软件包闭包不完整');
+const packageNames = new Set();
+for (const entry of systemLock.packages) {
+  assert.equal(entry.length, 6, '系统软件包记录必须为六列');
+  const [name, version, architecture, filename, size, sha256] = entry;
+  assert.match(name, /^[a-z0-9][a-z0-9+.-]*$/, `系统包名无效：${name}`);
+  assert.ok(version && ['amd64', 'all'].includes(architecture), `${name} 架构无效`);
+  assert.equal(filename, `${name}_${version}_${architecture}.deb`, `${name} 文件名与版本不一致`);
+  assert.ok(Number.isSafeInteger(size) && size > 0, `${name} 大小无效`);
+  assert.match(sha256, /^[a-f0-9]{64}$/, `${name} 缺少有效 SHA-256`);
+  assert.ok(!packageNames.has(name), `系统包重复：${name}`);
+  packageNames.add(name);
+}
+for (const required of ['g++', 'g++-13', 'gcc', 'openjdk-21-jdk-headless']) {
+  assert.ok(packageNames.has(required), `系统包闭包缺少 ${required}`);
+}
 
 const exactVersion = /^\d+\.\d+\.\d+$/;
 const commit = /^[0-9a-f]{40}$/;
@@ -112,7 +131,7 @@ const forbiddenTrackedText = [
 const textExtensions = new Set(['.md', '.txt', '.json', '.yaml', '.yml', '.mjs', '.js', '.ts', '.sh']);
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (['.git', '.dev', 'node_modules'].includes(entry.name)) continue;
+    if (['.git', '.dev', 'node_modules', 'artifacts'].includes(entry.name)) continue;
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       walk(full);

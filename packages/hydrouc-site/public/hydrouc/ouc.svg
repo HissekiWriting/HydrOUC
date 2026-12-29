@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <title>OUC ICPC Training Team emblem</title>
+  <defs>
+    <style>.blue{fill:#005CA9}.yellow{fill:#FFB800}.red{fill:#D52329}</style>
+  </defs>
+  <!-- The upper arc is intentionally omitted. -->
+  <!-- Side accents and red balloon string -->
+  <path class="blue" d="M229 418 C148 535 122 649 143 749 L178 708 C157 621 181 511 229 418Z"/>
+  <path class="red" d="M933 380 C1011 459 1059 580 1059 667 C1050 797 988 904 912 953 C1006 904 1108 779 1092 643 C1085 547 1025 442 951 371Z"/>
+  <path d="M949 377 C909 352 850 290 850 225 C850 166 893 133 943 133 C997 133 1038 177 1038 226 C1038 285 990 342 949 377Z" fill="white" stroke="#D52329" stroke-width="19" stroke-linejoin="round"/>
+  <path d="M963 174 C988 184 1002 209 1003 234" fill="none" stroke="#D52329" stroke-width="15" stroke-linecap="round"/>
+  <path d="M949 377 L924 408 Q948 416 976 408Z" fill="white" stroke="#D52329" stroke-width="13" stroke-linejoin="round"/>
+  <!-- Light rays, kept modest so that the waves remain dominant -->
+  <g fill="none" stroke="#FFB800" stroke-width="17" stroke-linecap="round">
+    <path d="M600 213 V160"/>
+    <path d="M550 232 L520 193"/>
+    <path d="M650 232 L680 193"/>
+    <path d="M518 266 L474 249"/>
+    <path d="M682 266 L726 249"/>
+  </g>
+  <!-- Central lighthouse -->
+  <g>
+    <path class="blue" d="M593 253 Q600 243 607 253 L607 267 L676 310 Q682 314 677 321 Q671 329 661 324 Q600 300 539 324 Q527 328 521 320 Q516 313 525 307 L593 267Z"/>
+    <path class="blue" d="M540 339 Q553 333 565 330 L565 382 Q548 385 531 392Z"/>
+    <path class="blue" d="M580 328 Q600 326 620 328 L620 379 Q600 377 580 379Z"/>
+    <path class="blue" d="M635 330 Q648 333 660 339 L669 392 Q653 385 635 382Z"/>
+    <path class="blue" d="M530 407 Q600 383 670 407 L710 630 L688 641 L651 426 Q600 411 549 426 L512 635 L489 625Z"/>
+  </g>
+  <!-- Foreground ship, facing left toward the central lighthouse -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M691 515 L691 485 L726 485 L726 515 M674 497 H742" fill="none" stroke="white" stroke-width="22"/>
+    <path d="M707 518 V476 M688 491 H726" fill="none" stroke="#005CA9" stroke-width="10"/>
+    <path d="M650 553 L679 521 Q735 517 783 526 L813 568 Z" fill="white" stroke="white" stroke-width="22"/>
+    <path d="M650 553 L679 521 Q735 517 783 526 L813 568" fill="white" stroke="#005CA9" stroke-width="11"/>
+    <path d="M526 560 Q670 552 801 572 L886 602 Q795 621 671 653 L597 664 Q556 612 526 560Z" fill="white" stroke="white" stroke-width="24"/>
+    <path class="blue" d="M526 554 Q688 550 805 569 L886 602 Q826 581 805 582 Q697 567 552 568 L606 659 L586 658 Q559 607 526 554Z"/>
+  </g>
+  <!-- Three broad chromatic waves: the primary visual focus -->
+  <path class="blue" d="M143 749 C244 589 373 570 533 610 C701 653 866 755 1049 619 C989 739 883 801 740 766 C576 727 487 670 361 698 C277 716 204 779 173 825 Q152 789 143 749Z"/>
+  <path class="yellow" d="M189 852 C283 721 388 716 522 746 C690 784 873 880 1047 696 C1005 824 905 894 760 875 C610 855 504 788 388 804 C313 814 264 867 230 925Z"/>
+  <path class="red" d="M264 945 C363 829 479 836 613 875 C776 923 928 960 1046 796 C999 928 906 1002 763 983 C616 964 527 921 430 947 C380 960 341 983 321 1005Z"/>
+  <!-- Original lower circular accent -->
+  <path class="blue" d="M333 1019 C531 1169 779 1101 942 1001 C794 1156 531 1190 333 1019Z"/>
+  <!-- Small thought bubble moved to lower left, visibly in front of the waves -->
+  <g transform="translate(0 13)">
+    <path d="M130 892 C110 868 126 842 154 836 C155 809 179 790 204 795 C219 774 253 780 266 802 C291 800 310 818 310 842 C310 866 290 884 266 884 C248 908 215 910 194 890 C174 908 145 908 130 892Z" fill="white" stroke="white" stroke-width="26" stroke-linejoin="round"/>
+    <path d="M130 892 C110 868 126 842 154 836 C155 809 179 790 204 795 C219 774 253 780 266 802 C291 800 310 818 310 842 C310 866 290 884 266 884 C248 908 215 910 194 890 C174 908 145 908 130 892Z" fill="white" stroke="#005CA9" stroke-width="11" stroke-linejoin="round"/>
+    <circle cx="159" cy="927" r="15" fill="white" stroke="#005CA9" stroke-width="9"/>
+    <circle cx="125" cy="956" r="9" fill="white" stroke="#005CA9" stroke-width="7"/>
+  </g>
+</svg>
