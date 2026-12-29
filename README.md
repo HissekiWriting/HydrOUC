@@ -11,7 +11,7 @@ HydrOUC 是校内教学、训练和比赛使用的在线评测平台。本仓库
 - 服务器后续实机改动仍须给出目的、范围、安全影响、验证和回退方案并取得用户同意；本次上线授权及执行结果只对应正式切换记录中的范围。
 - `.dev/` 保存本地交接和勘察材料，其中可能包含敏感信息，始终不提交到 Git。
 
-目标结构和取舍见 [架构说明](docs/architecture.md)，发布方式见 [发布与切换](docs/release-process.md)，评测安全门槛见 [沙箱与计时验收](docs/sandbox-acceptance.md)。
+仓库结构、进程与数据流、扩展分层及发布布局见 [仓库与运行架构说明](docs/repository-architecture.md)；目标结构和安全取舍见 [架构说明](docs/architecture.md)，发布方式见 [发布与切换](docs/release-process.md)，评测安全门槛见 [沙箱与计时验收](docs/sandbox-acceptance.md)。
 
 ## 当前基线
 
