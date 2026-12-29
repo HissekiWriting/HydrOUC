@@ -1,0 +1,14 @@
+{
+  "name": "hydrouc-runtime-dependencies",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Exact direct dependencies for a HydrOUC application release. Install with npm ci.",
+  "dependencies": {
+    "@hydrooj/hydrojudge": "4.1.0",
+    "@hydrooj/ui-default": "4.59.2",
+    "hydrooj": "5.1.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

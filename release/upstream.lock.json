@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "candidate-not-deployed",
+  "state": "candidate-blocked-security-review",
   "reviewedOn": "2026-12-29",
   "target": {
     "hostRole": "hydrouc-integrated",
@@ -13,6 +13,12 @@
       "name": "node",
       "version": "24.21.0",
       "requirementSource": "hydrooj@5.1.5 declares node >=22",
+      "releaseChannel": "Krypton LTS",
+      "artifact": {
+        "platform": "linux-x64",
+        "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-x64.tar.xz",
+        "sha256": "fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6"
+      },
       "status": "version-pending-release-build-verification"
     }
   ],
@@ -55,12 +61,26 @@
     }
   ],
   "notYetLocked": [
-    "node-distribution-artifact",
     "mongodb",
     "operating-system-packages",
     "compilers-and-language-runtimes",
     "reverse-proxy",
     "container-or-native-service-layout"
+  ],
+  "blockingFindings": [
+    {
+      "kind": "npm-audit",
+      "observedOn": "2026-12-29",
+      "command": "npm audit --json",
+      "summary": {
+        "critical": 1,
+        "high": 9,
+        "moderate": 2,
+        "low": 5,
+        "total": 17
+      },
+      "details": "docs/security-review.md"
+    }
   ]
 }
 

@@ -9,7 +9,7 @@ const json = (relative) => JSON.parse(read(relative));
 
 const lock = json('release/upstream.lock.json');
 assert.equal(lock.schemaVersion, 1, '锁文件 schemaVersion 必须为 1');
-assert.equal(lock.state, 'candidate-not-deployed', '未完成验收前不得把锁标为已发布');
+assert.equal(lock.state, 'candidate-blocked-security-review', '未完成安全复核前不得把锁标为可发布');
 assert.equal(lock.target.architecture, 'x86_64');
 
 const exactVersion = /^\d+\.\d+\.\d+$/;
@@ -34,11 +34,33 @@ for (const component of lock.components) {
 
 for (const runtime of lock.runtimeCandidates) {
   assert.match(runtime.version, exactVersion, `${runtime.name} 必须锁定精确版本`);
+  if (runtime.artifact) {
+    assert.match(runtime.artifact.sha256, /^[0-9a-f]{64}$/, `${runtime.name} 发行文件必须记录 SHA-256`);
+    assert.ok(runtime.artifact.url, `${runtime.name} 发行文件缺少来源`);
+  }
+}
+
+const runtimePackage = json('runtime/package.json');
+const runtimeLock = json('runtime/package-lock.json');
+assert.equal(runtimeLock.lockfileVersion, 3, '运行依赖必须使用 npm lockfileVersion 3');
+
+for (const component of lock.components.filter((item) => item.source === 'npm')) {
+  assert.equal(
+    runtimePackage.dependencies[component.package],
+    component.version,
+    `${component.package} 在 runtime/package.json 中与上游锁不一致`,
+  );
+  const resolved = runtimeLock.packages[`node_modules/${component.package}`];
+  assert.ok(resolved, `传递依赖锁缺少 ${component.package}`);
+  assert.equal(resolved.version, component.version, `${component.package} 的传递依赖锁版本不一致`);
+  assert.equal(resolved.integrity, component.integrity, `${component.package} 的传递依赖锁摘要不一致`);
 }
 
 const configFiles = [
   'config/examples/hydro.config.json',
   'release/upstream.lock.json',
+  'runtime/package.json',
+  'runtime/package-lock.json',
   'package.json',
 ];
 for (const file of configFiles) {
