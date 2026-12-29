@@ -1,0 +1,64 @@
+/* Hydro built-in navigation: reserve the far-right slot for the training team. */
+.hydrouc-return-list {
+  float: right;
+}
+
+.hydrouc-return-item {
+  float: left;
+}
+
+.hydrouc-return {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 45px;
+  padding: 0 5px 0 18px;
+  color: #145da0 !important;
+  font-weight: 700;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.hydrouc-return::before {
+  display: none;
+}
+
+.hydrouc-return img {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+}
+
+.hydrouc-return:hover,
+.hydrouc-return:focus-visible {
+  color: #0c416f !important;
+  background: transparent !important;
+  text-decoration: none !important;
+}
+
+@media screen and (min-width: 769px) {
+  .nav__list--secondary {
+    margin-right: 18px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .hydrouc-return-list {
+    float: none;
+    border-top: 1px solid #666;
+  }
+
+  .hydrouc-return {
+    height: auto;
+    min-height: 45px;
+    padding: 7px 20px;
+    color: #8de3ea !important;
+  }
+
+  .hydrouc-return:hover,
+  .hydrouc-return:focus-visible {
+    color: #fff !important;
+    background: rgb(255 255 255 / 10%) !important;
+  }
+}

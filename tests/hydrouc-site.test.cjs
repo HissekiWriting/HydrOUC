@@ -22,6 +22,17 @@ test('公开站点种子只含已核验的公开内容', () => {
   assert.ok(fs.statSync(path.join(root, 'packages/hydrouc-site/public/hydrouc/cacc-award.png')).size > 10000);
 });
 
+test('Hydro 内置导航保留右侧返回集训队入口', () => {
+  const nav = fs.readFileSync(path.join(root, 'packages/hydrouc-site/templates/partials/nav.html'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'packages/hydrouc-site/public/hydrouc/hydro-nav.css'), 'utf8');
+  assert.match(nav, /hydro-nav\.css/);
+  assert.match(nav, /class="hydrouc-return" href="\/"/);
+  assert.match(nav, /\/hydrouc\/ouc\.svg/);
+  assert.match(nav, /返回集训队/);
+  assert.ok(nav.indexOf('hydrouc-return-list') < nav.indexOf('nav__list--secondary'));
+  assert.match(css, /\.nav__list--secondary\s*\{[^}]*margin-right/s);
+});
+
 test('Markdown 输出转义 HTML 并拒绝危险链接协议', () => {
   const html = core.renderMarkdown('### 标题\n\n<script>alert(1)</script> [坏链接](javascript:alert(1)) [官网](https://example.com/a?b=1&c=2) **重点**');
   assert.match(html, /<h4>标题<\/h4>/);
