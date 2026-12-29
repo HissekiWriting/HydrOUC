@@ -3,10 +3,24 @@
   "version": "0.0.0",
   "private": true,
   "description": "Exact direct dependencies for a HydrOUC application release. Install with npm ci.",
+  "scripts": {
+    "test": "node test-dependency-overrides.cjs"
+  },
   "dependencies": {
     "@hydrooj/hydrojudge": "4.1.0",
     "@hydrooj/ui-default": "4.59.2",
-    "hydrooj": "5.1.5"
+    "hydrooj": "5.1.5",
+    "superagent-proxy": "file:vendor/superagent-proxy"
+  },
+  "overrides": {
+    "adm-zip": "0.7.2",
+    "domutils": "4.1.2",
+    "htmlparser2": "12.0.0",
+    "koa-proxies": {
+      "uuid": "11.1.1"
+    },
+    "proxy-agent": "6.5.0",
+    "tar": "8.2.3"
   },
   "engines": {
     "node": ">=22"

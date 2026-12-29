@@ -9,7 +9,7 @@ const json = (relative) => JSON.parse(read(relative));
 
 const lock = json('release/upstream.lock.json');
 assert.equal(lock.schemaVersion, 1, '锁文件 schemaVersion 必须为 1');
-assert.equal(lock.state, 'candidate-blocked-security-review', '未完成安全复核前不得把锁标为可发布');
+assert.equal(lock.state, 'candidate-overrides-needs-linux-validation', '未完成 Linux 联调前不得把锁标为可发布');
 assert.equal(lock.target.architecture, 'x86_64');
 
 const exactVersion = /^\d+\.\d+\.\d+$/;
@@ -55,6 +55,38 @@ for (const component of lock.components.filter((item) => item.source === 'npm'))
   assert.equal(resolved.version, component.version, `${component.package} 的传递依赖锁版本不一致`);
   assert.equal(resolved.integrity, component.integrity, `${component.package} 的传递依赖锁摘要不一致`);
 }
+
+const requiredOverrides = {
+  'adm-zip': '0.7.2',
+  'domutils': '4.1.2',
+  'htmlparser2': '12.0.0',
+  'proxy-agent': '6.5.0',
+  tar: '8.2.3',
+};
+for (const [name, version] of Object.entries(requiredOverrides)) {
+  assert.equal(runtimePackage.overrides[name], version, `${name} 缺少经过复核的传递依赖覆盖`);
+  const entry = runtimeLock.packages[`node_modules/${name}`];
+  assert.equal(entry?.version, version, `${name} 的传递依赖锁未采用覆盖版本`);
+  assert.match(entry.integrity, /^sha512-/, `${name} 的覆盖版本缺少完整性摘要`);
+}
+assert.equal(
+  runtimePackage.overrides['koa-proxies'].uuid,
+  '11.1.1',
+  'koa-proxies 必须只在自己的依赖范围内覆盖 UUID',
+);
+assert.equal(
+  runtimeLock.packages['node_modules/koa-proxies/node_modules/uuid']?.version,
+  '11.1.1',
+  'koa-proxies 的 UUID 覆盖未生效',
+);
+assert.equal(
+  runtimePackage.dependencies['superagent-proxy'],
+  'file:vendor/superagent-proxy',
+  '必须使用仓库内的小型代理适配器',
+);
+const localProxy = runtimeLock.packages['node_modules/superagent-proxy'];
+assert.equal(localProxy?.resolved, 'vendor/superagent-proxy', '代理适配器没有从本仓库链接');
+assert.equal(localProxy?.link, true, '代理适配器必须是本地依赖');
 
 const configFiles = [
   'config/examples/hydro.config.json',
