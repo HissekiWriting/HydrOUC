@@ -18,7 +18,7 @@ for (const entity of dump.entities) {
   rows.get(entity.kind).push({ id: String(entity.id), ...entity.body });
 }
 const all = (kind) => rows.get(kind) || [];
-const newId = () => crypto.randomBytes(12).toString('hex');
+const newId = () => crypto.randomBytes(16).toString('hex');
 const mimeSuffix = {
   'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp',
   'application/pdf': 'pdf', 'text/plain': 'txt', 'application/octet-stream': 'bin',

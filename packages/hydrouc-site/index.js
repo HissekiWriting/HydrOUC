@@ -171,7 +171,7 @@ function createHandlers(store, filesCollection) {
     async get(args) {
       try {
         const id = cleanString(args.id, 40);
-        if (!/^[a-f0-9]{32}$/.test(id)) throw new InputError('文件不存在');
+        if (!/^(?:[a-f0-9]{24}|[a-f0-9]{32})$/.test(id)) throw new InputError('文件不存在');
         const doc = await filesCollection.findOne({ id });
         const uid = this.user && this.user._id > 0 ? this.user._id : 0;
         if (!doc || (!doc.public && doc.owner !== uid && !isManager(this))) throw new InputError('文件不存在或无权访问');
