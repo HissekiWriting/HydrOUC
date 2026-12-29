@@ -12,20 +12,20 @@ Type=simple
 User=root
 Group=root
 WorkingDirectory=/var/lib/hydrouc/sandbox
-ExecStart=/opt/hydrouc/releases/current/sandbox/go-judge -http-addr=127.0.0.1:5050 -no-fallback -mount-conf=/opt/hydrouc/releases/current/sandbox/mount.yaml -dir=/var/lib/hydrouc/sandbox/files -file-timeout=30m -output-limit=67108864 -copy-out-limit=67108864 -src-prefix=/bin,/usr,/lib,/lib64
+ExecStart=/opt/hydrouc/current/sandbox/go-judge -http-addr=127.0.0.1:5050 -no-fallback -mount-conf=/opt/hydrouc/current/sandbox/mount.yaml -dir=/var/lib/hydrouc/sandbox/files -file-timeout=30m -output-limit=67108864 -copy-out-limit=67108864 -src-prefix=/bin,/usr,/lib,/lib64,/var/lib/hydrouc/judge/cache
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=30
 UMask=0077
 NoNewPrivileges=false
-PrivateTmp=false
+PrivateTmp=true
 PrivateDevices=false
 ProtectSystem=strict
 ProtectHome=true
 ProtectKernelTunables=false
 ProtectKernelModules=true
 ProtectControlGroups=false
-InaccessiblePaths=/etc/hydrouc /var/lib/hydrouc/app /var/lib/hydrouc/judge /var/lib/hydrouc/db /var/log/hydrouc
+InaccessiblePaths=/etc/hydrouc /var/lib/hydrouc/app /var/lib/hydrouc/db /var/log/hydrouc
 ReadWritePaths=/var/lib/hydrouc/sandbox
 RestrictSUIDSGID=true
 RestrictRealtime=true

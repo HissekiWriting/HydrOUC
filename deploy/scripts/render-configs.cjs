@@ -15,7 +15,7 @@ const mongoUrl = `mongodb://hydrouc_app:${encodeURIComponent(secrets.mongoApp)}@
 fs.writeFileSync(path.join(hydro, 'config.json'), `${JSON.stringify({ url: mongoUrl })}\n`, { mode: 0o600 });
 fs.writeFileSync(
   path.join(hydro, 'addon.json'),
-  `${JSON.stringify(['@hydrooj/ui-default', '/opt/hydrouc/releases/current/app/addons/hydrouc-site'])}\n`,
+  `${JSON.stringify(['@hydrooj/ui-default', '/opt/hydrouc/current/app/addons/hydrouc-site'])}\n`,
   { mode: 0o600 },
 );
 

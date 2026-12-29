@@ -28,7 +28,8 @@ done
 
 TARGET=/opt/hydrouc/releases/$RELEASE_ID
 install -d -m 0755 /opt/hydrouc/releases /etc/hydrouc /var/backups/hydrouc
-install -d -m 0750 /var/lib/hydrouc /var/log/hydrouc
+install -d -m 0711 /var/lib/hydrouc
+install -d -m 0750 /var/log/hydrouc
 cp -a "$SOURCE" "$TARGET"
 chmod -R u=rwX,go=rX "$TARGET"
 ln -s "/opt/hydrouc/releases/$RELEASE_ID" /opt/hydrouc/current
@@ -41,6 +42,7 @@ rmdir "$TARGET/runtime-extract"
 tar -xzf "$TARGET"/dist/go-judge_*.tar.gz -C "$TARGET/sandbox"
 dpkg-deb -x "$TARGET"/dist/mongodb-org-server_*.deb "$TARGET/mongodb"
 chmod 0755 "$TARGET/runtime-node/bin/node" "$TARGET/sandbox/go-judge" "$TARGET/mongodb/usr/bin/mongod"
+chmod 0755 "$TARGET/app/runtime/node_modules/@esbuild/linux-x64/bin/esbuild"
 
 PYTHON_VERSION=$(dpkg-query -W -f='${Version}' python3 2>/dev/null || true)
 [[ $PYTHON_VERSION == '3.12.3-0ubuntu2.1' ]] || fail "Python 基线不一致：需要 3.12.3-0ubuntu2.1，实际 ${PYTHON_VERSION:-未安装}"
@@ -100,6 +102,10 @@ install -m 0644 "$TARGET/deploy/nginx/hydrouc-candidate.conf" /etc/nginx/hydrouc
 install -m 0644 "$TARGET/deploy/nginx/hydrouc-final.conf.template" /etc/nginx/hydrouc-candidates/
 systemctl daemon-reload
 systemctl enable --now hydrouc-mongodb.service hydrouc-app.service hydrouc-sandbox.service
+"$TARGET/runtime-node/bin/node" "$TARGET/deploy/scripts/wait-port.cjs" 127.0.0.1 8888 90000
+"$TARGET/runtime-node/bin/node" "$TARGET/deploy/scripts/configure-hydro.cjs" \
+  "$TARGET/app/runtime" /var/lib/hydrouc/app/.hydro/config.json
+systemctl restart hydrouc-app.service
 "$TARGET/runtime-node/bin/node" "$TARGET/deploy/scripts/wait-port.cjs" 127.0.0.1 8888 90000
 
 APP_HOME=/var/lib/hydrouc/app

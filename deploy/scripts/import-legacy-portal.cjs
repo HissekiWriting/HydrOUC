@@ -127,15 +127,13 @@ async function main() {
 
     let preservedPrivate = 0;
     for (const [kind, list] of rows) {
-      if (['user', 'profile', 'student', 'request', 'asset', 'entry', 'published', 'voucherVault'].includes(kind)) {
-        for (const item of list) {
-          await legacy.replaceOne(
-            { kind, legacyId: item.id },
-            { kind, legacyId: item.id, body: item, importedAt: Date.now() },
-            { upsert: true },
-          );
-          preservedPrivate += 1;
-        }
+      for (const item of list) {
+        await legacy.replaceOne(
+          { kind, legacyId: item.id },
+          { kind, legacyId: item.id, body: item, importedAt: Date.now() },
+          { upsert: true },
+        );
+        preservedPrivate += 1;
       }
     }
     console.log(JSON.stringify({

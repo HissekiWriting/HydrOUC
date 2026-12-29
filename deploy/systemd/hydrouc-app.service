@@ -8,12 +8,13 @@ Requires=hydrouc-mongodb.service
 Type=simple
 User=hydrouc-app
 Group=hydrouc-app
-WorkingDirectory=/opt/hydrouc/releases/current/app/runtime
+WorkingDirectory=/opt/hydrouc/current/app/runtime
 Environment=HOME=/var/lib/hydrouc/app
 Environment=NODE_ENV=production
 Environment=HYDROUC_PORTAL_FILES=/var/lib/hydrouc/app/portal-files
+Environment=DEFAULT_STORE_PATH=/var/lib/hydrouc/files/hydro
 Environment=UV_THREADPOOL_SIZE=8
-ExecStart=/opt/hydrouc/releases/current/runtime-node/bin/node /opt/hydrouc/releases/current/app/runtime/node_modules/hydrooj/bin/hydrooj.js --host 127.0.0.1 --port 8888
+ExecStart=/opt/hydrouc/current/runtime-node/bin/node /opt/hydrouc/current/app/runtime/node_modules/hydrooj/bin/hydrooj.js --host 127.0.0.1 --port 8888
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=30
