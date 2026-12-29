@@ -1,0 +1,8 @@
+hosts:
+  hydrouc:
+    type: hydro
+    server_url: http://127.0.0.1:8888/
+    uname: __HYDROJUDGE_ACCOUNT__
+    password: __HYDROJUDGE_PASSWORD__
+    detail: full
+

@@ -1,0 +1,13 @@
+{
+  "name": "hydrouc-deployment",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-repository.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
+

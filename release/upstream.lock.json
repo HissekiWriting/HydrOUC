@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "state": "candidate-not-deployed",
+  "reviewedOn": "2026-12-29",
+  "target": {
+    "hostRole": "hydrouc-integrated",
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.8.0-163-generic",
+    "architecture": "x86_64"
+  },
+  "runtimeCandidates": [
+    {
+      "name": "node",
+      "version": "24.21.0",
+      "requirementSource": "hydrooj@5.1.5 declares node >=22",
+      "status": "version-pending-release-build-verification"
+    }
+  ],
+  "components": [
+    {
+      "name": "hydrooj",
+      "role": "application",
+      "source": "npm",
+      "package": "hydrooj",
+      "version": "5.1.5",
+      "integrity": "sha512-ZD3Y00HW5SbrkLw6UKvMfN2sSnWEDOFB+DUz8io7pDGghhOsPZxi2sncyKYFvnmhzjOIb+KJkmvdOwcGvtlaCw==",
+      "license": "AGPL-3.0-or-later OR Proprietary"
+    },
+    {
+      "name": "hydro-ui-default",
+      "role": "default-ui",
+      "source": "npm",
+      "package": "@hydrooj/ui-default",
+      "version": "4.59.2",
+      "integrity": "sha512-QyQn1vgwlh5NG6zwGvrTNQ64YQnwtQlVnSL8yxNcigtyvxW73H+ms2vDb9pdosi0ST471HOqpDrr/KNzTM0iEw==",
+      "license": "AGPL-3.0"
+    },
+    {
+      "name": "hydrojudge",
+      "role": "judge-client",
+      "source": "npm",
+      "package": "@hydrooj/hydrojudge",
+      "version": "4.1.0",
+      "integrity": "sha512-shGAea/inZayogm6KIQ5Z7hT/7bcmLAzfmqv802ubjThvOzefUDzcEpyk5aQU1M2X4R9XA9Qa9eQlgcbsvcdwg==",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "name": "go-judge",
+      "role": "sandbox-server",
+      "source": "git",
+      "repository": "https://github.com/criyle/go-judge.git",
+      "tag": "v1.14.2",
+      "commit": "cf54781172e1cade3982ff654784c5de259cfadd",
+      "license": "MIT"
+    }
+  ],
+  "notYetLocked": [
+    "node-distribution-artifact",
+    "mongodb",
+    "operating-system-packages",
+    "compilers-and-language-runtimes",
+    "reverse-proxy",
+    "container-or-native-service-layout"
+  ]
+}
+

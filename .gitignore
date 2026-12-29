@@ -1,0 +1,36 @@
+# 本地勘察、交接和私人材料，不进入版本库。
+.dev/
+private/
+secrets/
+
+# 运行时配置只提交 *.example 模板。
+.env
+.env.*
+!.env.example
+config/local/
+
+# 数据库、题目文件、备份和部署产物。
+data/
+backups/
+artifacts/
+dist/
+*.dump
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.zip
+
+# 凭据、证书私钥和本机保护密钥。
+*.dpapi
+*.key
+*.pem
+id_ed25519*
+id_rsa*
+
+# 编辑器、依赖和日志。
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
